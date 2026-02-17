@@ -1,0 +1,126 @@
+{
+  "name": "vera-intranet",
+  "account_id": "YOUR_ACCOUNT_ID",
+  "workers_dev": false,
+  "main": "./functions/api/chat.ts",
+  "compatibility_date": "2024-09-23",
+  "compatibility_flags": ["nodejs_compat"],
+  "observability": {
+    "enabled": true,
+  },
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "CHAT_WORKER",
+        "class_name": "ChatWorker",
+      },
+    ],
+  },
+  "ai": {
+    "binding": "AI",
+    "gateway": "YOUR_AI_GATEWAY_NAME",
+  },
+  "kv_namespaces": [
+    {
+      "binding": "CHAT_CACHE",
+      "id": "YOUR_KV_ID",
+      "preview_id": "YOUR_PREVIEW_KV_ID",
+    },
+  ],
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "vera-db",
+      "database_id": "YOUR_D1_ID",
+      "preview_database_id": "YOUR_PREVIEW_D1_ID",
+    },
+  ],
+  "vars": {
+    "ENVIRONMENT": "dev",
+  },
+  "env": {
+    "staging": {
+      "vars": {
+        "ENVIRONMENT": "staging",
+        "ACCESS_AUD": "YOUR_STAGING_ACCESS_AUD_TAG",
+      },
+      "routes": [
+        { "pattern": "vera-staging.YOUR_DOMAIN.link", "custom_domain": true },
+        {
+          "pattern": "app.vera-staging.YOUR_DOMAIN.link",
+          "custom_domain": true,
+        },
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CHAT_CACHE",
+          "id": "YOUR_STAGING_KV_ID",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "CHAT_WORKER",
+            "class_name": "ChatWorker",
+          },
+        ],
+      },
+      "ai": {
+        "binding": "AI",
+        "gateway": "YOUR_AI_GATEWAY_NAME",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "vera-db-staging",
+          "database_id": "YOUR_STAGING_D1_ID",
+        },
+      ],
+    },
+    "production": {
+      "vars": {
+        "ENVIRONMENT": "production",
+        "ACCESS_AUD": "YOUR_PROD_ACCESS_AUD_TAG",
+      },
+      "routes": [
+        { "pattern": "vera.YOUR_DOMAIN.link", "custom_domain": true },
+        { "pattern": "app.vera.YOUR_DOMAIN.link", "custom_domain": true },
+      ],
+      "kv_namespaces": [
+        {
+          "binding": "CHAT_CACHE",
+          "id": "YOUR_PROD_KV_ID",
+        },
+      ],
+      "durable_objects": {
+        "bindings": [
+          {
+            "name": "CHAT_WORKER",
+            "class_name": "ChatWorker",
+          },
+        ],
+      },
+      "ai": {
+        "binding": "AI",
+        "gateway": "YOUR_AI_GATEWAY_NAME",
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "vera-db-prod",
+          "database_id": "YOUR_PROD_D1_ID",
+        },
+      ],
+    },
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_classes": ["ChatWorker"],
+    },
+  ],
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+  },
+}

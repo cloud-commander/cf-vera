@@ -1,0 +1,56 @@
+[
+  {
+    "id": "cto-core-safety",
+    "executive": "CTO",
+    "avatar": "👨‍💻",
+    "title": "Core Application Safety",
+    "message": "Notice that we didn't touch a single line of your core application code. Cloudflare Access sits invisibly in front, identity-gating all traffic at the Edge.",
+    "persona": ["architect", "contractor"],
+    "priority": 1
+  },
+  {
+    "id": "cfo-cost-control",
+    "executive": "CFO",
+    "avatar": "📊",
+    "title": "AI Cost Guardrails",
+    "message": "We've implemented rate limits and aggressive caching. This ensures your AI spend is predictable and scales efficiently without 'surprise' bills.",
+    "persona": ["contractor", "architect"],
+    "priority": 2
+  },
+  {
+    "id": "cso-data-residency",
+    "executive": "CSO",
+    "avatar": "🛡️",
+    "title": "Sovereign Data Protection",
+    "message": "Our DLP engine inspects every request. UK PII (like NI Numbers) is blocked before it ever reaches an LLM, ensuring regulatory compliance by design.",
+    "persona": ["contractor", "architect", "auditor"],
+    "priority": 3
+  },
+  {
+    "id": "cio-simplicity",
+    "executive": "CIO",
+    "avatar": "⚡",
+    "title": "Operational Simplicity",
+    "message": "By unifying ZTNA and AI Gateway into one control plane, we've eliminated the 'tool sprawl' that usually haunts M&A integrations.",
+    "persona": ["architect", "auditor"],
+    "priority": 4
+  },
+  {
+    "id": "cro-latency",
+    "executive": "CRO",
+    "avatar": "🚀",
+    "title": "Revenue Velocity",
+    "message": "Security usually slows things down. Not here. Our Edge processing ensures sub-100ms latency, meaning safety actually accelerates your customer experience.",
+    "persona": ["architect", "contractor"],
+    "priority": 5
+  },
+  {
+    "id": "coo-consolidation",
+    "executive": "COO",
+    "avatar": "🏢",
+    "title": "Legacy Consolidation",
+    "message": "Check out the ROI Calculator. We're decommissioning three legacy VPN vendors today, saving £12k/month in licensing alone while improving team agility.",
+    "persona": ["auditor", "architect"],
+    "priority": 6
+  }
+]

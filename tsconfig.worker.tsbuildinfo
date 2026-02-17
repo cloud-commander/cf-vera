@@ -1,0 +1,1 @@
+{"root":["./functions/api/chat.integration.test.ts","./functions/api/chat.ts","./functions/api/__tests__/auth.contract.test.ts","./functions/api/__tests__/performance.test.ts","./functions/mocks/cloudflare-workers.ts","./functions/utils/security.test.ts","./functions/utils/security.ts"],"version":"5.9.3"}

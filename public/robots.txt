@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /api/
+Disallow: /internal/
+
+# Sitemaps
+# Sitemap: https://vera.cfdemo.link/sitemap.xml
